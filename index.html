@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Тебе пришло приглашение ♥</title>
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Ambient velvet burgundy backdrop & soft disco glints -->
+  <div id="bg-ambient" aria-hidden="true">
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+    <div id="disco-lights" class="disco-lights"></div>
+  </div>
+
+  <!-- Full-screen celebratory confetti canvas -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <main class="stage-container">
+
+    <!-- STAGE 1: Interactive 3D Envelope -->
+    <section id="stage-envelope" class="stage is-active" data-stage="1" aria-label="Конверт с приглашением">
+      <div class="envelope-scene">
+        <p class="envelope-eyebrow">Для тебя кое-что есть</p>
+
+        <button id="envelope-btn" class="envelope" type="button" aria-label="Нажми, чтобы открыть конверт">
+          <!-- Back base of envelope -->
+          <span class="env-back"></span>
+
+          <!-- Inner burgundy foil liner -->
+          <span class="env-liner"></span>
+
+          <!-- Peeking letter preview -->
+          <span class="env-letter">
+            <span class="env-letter-line env-letter-num">18</span>
+            <span class="env-letter-line env-letter-sub">приглашение</span>
+          </span>
+
+          <!-- Side & bottom front pocket folds -->
+          <span class="env-fold-left"></span>
+          <span class="env-fold-right"></span>
+          <span class="env-fold-bottom"></span>
+
+          <!-- 3D hinged top flap -->
+          <span class="env-flap-wrap">
+            <span class="env-flap"></span>
+          </span>
+
+          <!-- Glossy burgundy wax seal -->
+          <span class="wax-seal" aria-hidden="true">
+            <span class="wax-seal-inner">♥</span>
+          </span>
+        </button>
+
+        <p class="tap-prompt">Нажми на конверт, чтобы открыть</p>
+      </div>
+    </section>
+
+    <!-- STAGE 2: Interactive Question ("Да" / "Нет") -->
+    <section id="stage-question" class="stage" data-stage="2" aria-label="Вопрос о дне" hidden>
+      <div class="paper-card card-compact">
+        <div class="card-inner-frame">
+          <div class="mini-emblem" aria-hidden="true">
+            <svg viewBox="0 0 40 36" width="32" height="29">
+              <path d="M20 34C20 34 3 23.2 3 11.5C3 5.8 7.5 2 12.6 2C15.9 2 18.6 3.7 20 6.1C21.4 3.7 24.1 2 27.4 2C32.5 2 37 5.8 37 11.5C37 23.2 20 34 20 34Z" fill="#7A102B"/>
+            </svg>
+          </div>
+
+          <p class="eyebrow">Тебе пришло особенное письмо</p>
+          <h1 class="question-title">Привет! Тебе отправили приглашение.</h1>
+          <p class="question-subtitle">Ты знаешь, какой скоро день?</p>
+
+          <div class="btn-group">
+            <button id="btn-yes" class="btn btn-primary" type="button">Да!</button>
+            <button id="btn-no" class="btn btn-secondary" type="button">Нет</button>
+          </div>
+
+          <p id="no-hint" class="hint-box" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 3: Praise + Open Invitation CTA -->
+    <section id="stage-praise" class="stage" data-stage="3" aria-label="Похвала" hidden>
+      <div class="paper-card card-compact">
+        <div class="card-inner-frame">
+          <div class="praise-emblem" aria-hidden="true">
+            <svg viewBox="0 0 64 56" width="54" height="48">
+              <defs>
+                <radialGradient id="praiseHeartGrad" cx="35%" cy="30%" r="70%">
+                  <stop offset="0%" stop-color="#C94566"/>
+                  <stop offset="55%" stop-color="#871130"/>
+                  <stop offset="100%" stop-color="#4A0719"/>
+                </radialGradient>
+              </defs>
+              <path d="M32 51C32 51 8 36 8 18.5C8 10.6 14.2 5 21.5 5C25.9 5 29.9 7.3 32 10.7C34.1 7.3 38.1 5 42.5 5C49.8 5 56 10.6 56 18.5C56 36 32 51 32 51Z" fill="url(#praiseHeartGrad)"/>
+              <path d="M16 14C17.5 10.5 21 9 24 9.5" stroke="rgba(255,255,255,0.55)" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+              <path d="M55 6L56.5 9.5L60 11L56.5 12.5L55 16L53.5 12.5L50 11L53.5 9.5Z" fill="#D4AF7A"/>
+              <path d="M9 34L10 36.5L12.5 37.5L10 38.5L9 41L8 38.5L5.5 37.5L8 36.5Z" fill="#D4AF7A"/>
+            </svg>
+          </div>
+
+          <h2 class="praise-title">Молодец, ты не забыл!</h2>
+          <p class="praise-copy">
+            Человек, который тебе это отправил, очень дорожит тобой и хотел бы тебя видеть на своём дне рождения.
+          </p>
+
+          <button id="btn-open-invite" class="btn btn-primary btn-shimmer" type="button">
+            <span>Открыть пригласительное</span>
+            <span class="btn-arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 4: Main 18th Birthday Invitation -->
+    <section id="stage-invite" class="stage" data-stage="4" aria-label="Пригласительное на 18-летие" hidden>
+      <article class="paper-card card-invite">
+        <div class="card-inner-frame invite-inner">
+          <p class="invite-top-label">Приглашение на день рождения</p>
+
+          <!-- Festive Collage: Burgundy Heart Balloon + Childhood Photo w/ Party Hat + Silver Disco Ball -->
+          <div class="invite-hero">
+
+            <!-- 1. Burgundy Foil Heart Balloon (Left) -->
+            <div class="decor-heart-balloon" aria-hidden="true">
+              <svg viewBox="0 0 130 215" class="balloon-svg">
+                <defs>
+                  <radialGradient id="foilHeartMain" cx="34%" cy="28%" r="72%">
+                    <stop offset="0%" stop-color="#D95D7C"/>
+                    <stop offset="28%" stop-color="#9A1638"/>
+                    <stop offset="68%" stop-color="#6A0B24"/>
+                    <stop offset="100%" stop-color="#3C0413"/>
+                  </radialGradient>
+                  <linearGradient id="foilEdge" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="rgba(255,230,236,0.7)"/>
+                    <stop offset="50%" stop-color="rgba(190,65,98,0.2)"/>
+                    <stop offset="100%" stop-color="rgba(255,215,225,0.45)"/>
+                  </linearGradient>
+                  <linearGradient id="silverRibbon" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#F2F4F8"/>
+                    <stop offset="50%" stop-color="#AEB7C4"/>
+                    <stop offset="100%" stop-color="#E5E9F0"/>
+                  </linearGradient>
+                </defs>
+
+                <!-- Curling metallic silver ribbon -->
+                <path d="M66 122 C63 140, 77 148, 66 164 C56 178, 72 188, 61 206"
+                      fill="none" stroke="url(#silverRibbon)" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M66 122 C73 132, 79 135, 76 144"
+                      fill="none" stroke="#D5DCE6" stroke-width="1.4" stroke-linecap="round" opacity="0.8"/>
+
+                <!-- Balloon tie knot -->
+                <polygon points="60,115 72,115 68,123 64,123" fill="#5D081E" stroke="#A62A4A" stroke-width="1"/>
+
+                <!-- Heart body -->
+                <path d="M66 116 C66 116 10 80 10 42 C10 21 26 8 44 8 C54 8 61.5 13.5 66 21 C70.5 13.5 78 8 88 8 C106 8 122 21 122 42 C122 80 66 116 66 116 Z"
+                      fill="url(#foilHeartMain)" stroke="url(#foilEdge)" stroke-width="1.8"/>
+
+                <!-- Foil crease highlights & specular gloss -->
+                <path d="M24 38 C23 24 34 15 46 16 C37 21 31 30 29 44 Z" fill="rgba(255,255,255,0.42)"/>
+                <ellipse cx="42" cy="27" rx="7" ry="4" transform="rotate(-24 42 27)" fill="rgba(255,255,255,0.65)"/>
+                <path d="M88 18 C99 19 109 28 110 41 C106 31 98 24 88 22 Z" fill="rgba(255,210,222,0.34)"/>
+                <path d="M66 111 C50 99 24 77 18 52" fill="none" stroke="rgba(255,205,218,0.22)" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M66 111 C82 99 108 77 114 52" fill="none" stroke="rgba(255,205,218,0.16)" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </div>
+
+            <!-- 2. Childhood Photo in Polaroid with Festive Party Hat (Center) -->
+            <div class="polaroid-wrap">
+              <div class="polaroid-card">
+                <!-- SVG Party Hat sitting directly atop her head -->
+                <svg viewBox="0 0 120 112" class="party-hat-svg" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="hatConeGrad" x1="15%" y1="10%" x2="85%" y2="90%">
+                      <stop offset="0%" stop-color="#A81F42"/>
+                      <stop offset="48%" stop-color="#7B102C"/>
+                      <stop offset="100%" stop-color="#480617"/>
+                    </linearGradient>
+                    <linearGradient id="hatStripeSilver" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#FFFFFF"/>
+                      <stop offset="50%" stop-color="#D4DCE8"/>
+                      <stop offset="100%" stop-color="#9EA8B8"/>
+                    </linearGradient>
+                    <radialGradient id="pomPomGrad" cx="38%" cy="35%" r="65%">
+                      <stop offset="0%" stop-color="#FFFFFF"/>
+                      <stop offset="65%" stop-color="#E6EBF2"/>
+                      <stop offset="100%" stop-color="#B9C3D1"/>
+                    </radialGradient>
+                    <clipPath id="hatConeClip">
+                      <path d="M60 18 L18 89 Q60 100 102 89 Z"/>
+                    </clipPath>
+                  </defs>
+
+                  <!-- Soft shadow cast onto hair/forehead -->
+                  <ellipse cx="60" cy="95" rx="43" ry="6" fill="rgba(35, 5, 14, 0.28)"/>
+
+                  <!-- Cone base -->
+                  <path d="M60 18 L18 89 Q60 100 102 89 Z" fill="url(#hatConeGrad)" stroke="#53091C" stroke-width="1.2"/>
+
+                  <!-- Diagonal silver foil stripes clipped to cone -->
+                  <g clip-path="url(#hatConeClip)">
+                    <path d="M22 68 L74 34 L82 44 L24 80 Z" fill="url(#hatStripeSilver)" opacity="0.88"/>
+                    <path d="M36 92 L92 54 L99 66 L48 97 Z" fill="url(#hatStripeSilver)" opacity="0.88"/>
+                    <circle cx="52" cy="40" r="2.2" fill="#F8E2B0"/>
+                    <circle cx="72" cy="64" r="2.4" fill="#F8E2B0"/>
+                    <circle cx="43" cy="67" r="1.9" fill="#FFFFFF" opacity="0.9"/>
+                    <circle cx="82" cy="80" r="2.1" fill="#F8E2B0"/>
+                    <!-- Cone left highlight -->
+                    <path d="M58 20 L24 86 L34 89 Z" fill="rgba(255,255,255,0.16)"/>
+                  </g>
+
+                  <!-- Ruffled silver tulle brim -->
+                  <g fill="url(#pomPomGrad)" stroke="#C2CBD7" stroke-width="0.9">
+                    <circle cx="20" cy="89" r="6.5"/>
+                    <circle cx="31" cy="92" r="7"/>
+                    <circle cx="43" cy="94.5" r="7.2"/>
+                    <circle cx="55" cy="95.5" r="7.4"/>
+                    <circle cx="67" cy="95.2" r="7.4"/>
+                    <circle cx="79" cy="94" r="7.2"/>
+                    <circle cx="91" cy="91.5" r="7"/>
+                    <circle cx="101" cy="88.5" r="6.3"/>
+                  </g>
+
+                  <!-- Fluffy silver/pearl pom-pom on top -->
+                  <g>
+                    <circle cx="60" cy="14" r="10.5" fill="url(#pomPomGrad)" stroke="#C4CCD8" stroke-width="1"/>
+                    <circle cx="53" cy="11" r="5" fill="#FFFFFF" opacity="0.85"/>
+                    <circle cx="65" cy="10" r="4.5" fill="#F6F8FB" opacity="0.85"/>
+                    <circle cx="67" cy="18" r="4.2" fill="#DCE2EB" opacity="0.8"/>
+                    <circle cx="54" cy="18" r="4.2" fill="#EAEEF5" opacity="0.8"/>
+                  </g>
+                </svg>
+
+                <div class="polaroid-photo-frame">
+                  <img src="assets/childhood-photo.jpg" alt="Детское фото именинницы" class="childhood-photo">
+                </div>
+                <p class="polaroid-caption">Жду тебя ♥</p>
+              </div>
+            </div>
+
+            <!-- 3. Interactive Silver Disco Ball (Right) -->
+            <button id="disco-ball" class="decor-disco-ball" type="button" aria-label="Сверкающий диско-шар">
+              <svg viewBox="0 0 120 158" class="disco-svg">
+                <defs>
+                  <radialGradient id="discoSphereBg" cx="34%" cy="32%" r="68%">
+                    <stop offset="0%" stop-color="#FFFFFF"/>
+                    <stop offset="35%" stop-color="#CFD6E0"/>
+                    <stop offset="75%" stop-color="#7B8494"/>
+                    <stop offset="100%" stop-color="#3E4552"/>
+                  </radialGradient>
+                  <clipPath id="discoCircleClip">
+                    <circle cx="60" cy="96" r="44"/>
+                  </clipPath>
+                </defs>
+
+                <!-- Hanging silver chain -->
+                <line x1="60" y1="0" x2="60" y2="50" stroke="#CBD2DD" stroke-width="2" stroke-dasharray="3 2.5"/>
+                <circle cx="60" cy="51" r="3.5" fill="none" stroke="#E5EAF2" stroke-width="1.8"/>
+
+                <!-- Mirror sphere base -->
+                <circle cx="60" cy="96" r="44" fill="url(#discoSphereBg)" stroke="#9DA6B5" stroke-width="1"/>
+
+                <!-- Faceted mosaic tiles populated by script.js -->
+                <g id="disco-tiles" clip-path="url(#discoCircleClip)"></g>
+
+                <!-- Specular gloss highlight overlay -->
+                <ellipse cx="45" cy="78" rx="15" ry="9" transform="rotate(-28 45 78)" fill="rgba(255,255,255,0.45)" pointer-events="none"/>
+
+                <!-- 4-point star sparkles around disco ball -->
+                <path class="disco-star disco-star-1" d="M16 64 L18.5 70.5 L25 73 L18.5 75.5 L16 82 L13.5 75.5 L7 73 L13.5 70.5 Z" fill="#FFFFFF"/>
+                <path class="disco-star disco-star-2" d="M104 114 L106 119 L111 121 L106 123 L104 128 L102 123 L97 121 L102 119 Z" fill="#F8FAFC"/>
+                <path class="disco-star disco-star-3" d="M98 56 L99.5 60 L103.5 61.5 L99.5 63 L98 67 L96.5 63 L92.5 61.5 L96.5 60 Z" fill="#E8C98E"/>
+              </svg>
+            </button>
+          </div>
+
+          <!-- 4. Festive "18" Editorial Numerals -->
+          <div class="hero-number-18" aria-label="18 лет">
+            <span class="num-18-kicker">мне исполняется</span>
+            <div class="num-18-row">
+              <span class="num-rule" aria-hidden="true"></span>
+              <span class="num-18-digits">18</span>
+              <span class="num-rule" aria-hidden="true"></span>
+            </div>
+          </div>
+
+          <!-- Exact Event Invitation Text & Details -->
+          <div class="invite-details">
+            <p class="invite-main-text">
+              <strong>5 декабря 2026 в 18:00</strong> жду тебя у меня дома по адресу
+              <strong>ул. Ворошиловградская, 206</strong>
+            </p>
+
+            <div class="detail-chips" aria-label="Детали праздника">
+              <div class="detail-chip">
+                <span class="detail-label">Дата</span>
+                <span class="detail-val">5 декабря 2026</span>
+              </div>
+              <div class="detail-chip">
+                <span class="detail-label">Время</span>
+                <span class="detail-val">18:00</span>
+              </div>
+              <div class="detail-chip detail-chip-wide">
+                <span class="detail-label">Адрес</span>
+                <span class="detail-val">ул. Ворошиловградская, 206</span>
+              </div>
+            </div>
+
+            <div id="countdown" class="countdown-bar" aria-live="polite"></div>
+          </div>
+
+          <!-- RSVP Button -->
+          <div class="invite-cta-wrap">
+            <button id="btn-rsvp" class="btn btn-primary btn-rsvp" type="button">
+              <span>Я приду!</span>
+              <span class="btn-heart" aria-hidden="true">♥</span>
+            </button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- STAGE 5: Final Confirmation Screen + Cat with Burgundy Heart -->
+    <section id="stage-final" class="stage" data-stage="5" aria-label="До встречи на празднике" hidden>
+      <div class="paper-card card-final">
+        <div class="card-inner-frame">
+          <div class="cat-showcase">
+            <!-- Floating tiny burgundy hearts around kitten -->
+            <span class="float-heart fh-1" aria-hidden="true">♥</span>
+            <span class="float-heart fh-2" aria-hidden="true">♥</span>
+            <span class="float-heart fh-3" aria-hidden="true">♥</span>
+            <span class="float-heart fh-4" aria-hidden="true">♥</span>
+
+            <div class="cat-vignette">
+              <img src="assets/cat-heart.png" alt="Милый котик с бордовым сердечком" class="cat-heart-img">
+            </div>
+          </div>
+
+          <h2 class="final-title">Я очень рада, что ты придёшь!</h2>
+          <p class="final-copy">
+            С собой бери только хорошее настроение — очень буду ждать тебя!
+          </p>
+
+          <div class="final-reminder">
+            <span>5 декабря 2026</span>
+            <span class="dot-sep" aria-hidden="true">•</span>
+            <span>18:00</span>
+            <span class="dot-sep" aria-hidden="true">•</span>
+            <span>ул. Ворошиловградская, 206</span>
+          </div>
+
+          <button id="btn-back-to-invite" class="btn-link" type="button">
+            ← Вернуться к пригласительному
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
